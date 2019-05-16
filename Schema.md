@@ -23,11 +23,14 @@
 | `id`                 | integer   | not null, primary key          |
 | `name`               | string    | not null                       |
 | `owner_id`           | integer   | not null, indexed, foreign key |
+| `private`            | boolean   | not null, default:false        |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
 + `owner_id` references `users`
 + index on `owner_id`
+
+// Private servers will be used for direct messaging other users as well as hiding servers from the browse and search features
 
 // Server picture stored with AWS (has_one_attached :icon_image)
   
@@ -40,9 +43,9 @@
 | `updated_at`      | datetime  | not null                       |
 
 + `server_id` references `servers`
-+ index on `server_id, unique: true`
++ index on `server_id`
 
-## `post`
+## `posts`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
@@ -53,9 +56,9 @@
 | `updated_at`      | datetime  | not null                       |
 
 + `author_id` references `users`
-+ index on `author_id, unique: true`
++ index on `author_id`
 + `channel_id` references `channels`
-+ index on `channel_id, unique: true`
++ index on `channel_id`
 + pinned is a [bonus feature](https://github.com/bamorgan13/cha-aux/wiki/MVP-List) for posts
 
 ## `reaction`
@@ -72,4 +75,4 @@
 + `post_id` references `posts`
 + index on `[:post_id, :user_id, :emoji], unique: true`
 + `user_id` references `users`
-+ index on `user_id, unique: true`
++ index on `user_id`
