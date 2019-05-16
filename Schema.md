@@ -38,12 +38,13 @@
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
+| `name`            | string    | not null                       |
 | `server_id`       | integer   | not null, indexed, foreign key |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 + `server_id` references `servers`
-+ index on `server_id`
++ index on [:server_id, :name], unique: true
 
 ## `posts`
 | column name       | data type | details                        |
