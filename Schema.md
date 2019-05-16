@@ -50,6 +50,7 @@
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
+| `body`            | string    | not null                       |
 | `author_id`       | integer   | not null, indexed, foreign key |
 | `channel_id`      | integer   | not null, indexed, foreign key |
 | `pinned`          | boolean   | not null, default:false        |
