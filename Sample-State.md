@@ -51,26 +51,14 @@
         body: "Welcome to the App Academy server!",
         authorId: 1,
         timePosted: "12:00PM EDT, May 25, 2019",
-        reactionIds: []
+        reactions: { 👍: [1, 4] }
       },
       8: {
         id: 8,
         body: "What decks have you guys been playing lately?",
         authorId: 5,
         timePosted: "10:30AM EDT, May 29, 2019",
-        reactionIds: [3, 4]
-      }
-    },
-    reactions: {
-      1: {
-        id: 1,
-        emoji: 🍔,
-        userId: 4
-      },
-      4: {
-        id: 4,
-        emoji: 👍,
-        userId: 16
+        reactions: { 👍: [6, 12, 17], 🍔: [3] }
       }
     }
   },
@@ -85,3 +73,5 @@
   session: { currentUserId: 2 }
 }
 ```
+
+// Reactions are nested under posts, housing a key of the reaction emoji pointing to an array of userIds that reacted with indicated reaction
