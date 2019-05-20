@@ -30,7 +30,7 @@
 + `owner_id` references `users`
 + index on `owner_id`
 
-// Private servers will be used for direct messaging other users as well as hiding servers from the browse and search features
+// Private servers will be used for hiding servers from the browse and search features
 
 // Server picture stored with AWS (has_one_attached :icon_image)
   
@@ -40,11 +40,38 @@
 | `id`              | integer   | not null, primary key          |
 | `name`            | string    | not null                       |
 | `server_id`       | integer   | not null, indexed, foreign key |
+| `private`         | boolean   | not null, default:false        |
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 + `server_id` references `servers`
 + index on [:server_id, :name], unique: true
+
+// Private channels will be used for hiding channels within servers until a user has been added (userChannel link created)
+
+## `userServers`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `server_id`       | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `user_id` references `users`
++ `server_id` references `servers`
+
+## `userChannels`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `channel_id`      | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `user_id` references `users`
++ `channel_id` references `channels`
 
 ## `posts`
 | column name       | data type | details                        |
