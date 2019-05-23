@@ -37,11 +37,13 @@
       1: {
         id: 1,
         name: "Welcome",
+        serverId: 1,
         postIds: [1, 2, 4]
       },
       4: {
         id: 4,
         name: "Deck Building",
+        serverId: 2,
         postIds: [8, 13, 20, 25]
       }
     },
@@ -50,17 +52,40 @@
         id: 1,
         body: "Welcome to the App Academy server!",
         authorId: 1,
+        channelId: 1,
         timePosted: "12:00PM EDT, May 25, 2019",
-        reactions: { 👍: [1, 4] }
+        userReactions: [1, 2]
       },
       8: {
         id: 8,
         body: "What decks have you guys been playing lately?",
         authorId: 5,
+        channelId: 4,
         timePosted: "10:30AM EDT, May 29, 2019",
-        reactions: { 👍: [6, 12, 17], 🍔: [3] }
+        reactions: []
       }
-    }
+    },
+    reactions: {
+      1: {
+        name: "dance"
+      },
+      2: {
+        name: "hungry"
+      }
+    },
+    userReactions: {
+      1: {
+        id: 1,
+        reactionId: 2,
+        userId: 1,
+        postId: 1
+      },
+      2: {
+        id: 2,
+        reactionId: 4,
+        userId: 1,
+        postId: 1
+      }
   },
   ui: {
     loading: true/false,
@@ -74,4 +99,4 @@
 }
 ```
 
-// Reactions are nested under posts, housing a key of the reaction emoji pointing to an array of userIds that reacted with indicated reaction
+// userReactions connect a user to the specific reaction they are attaching to a post. Reactions hold the name and image of the reaction. Posts hold the id of userReaction in order to display all reactions associated with the post.
